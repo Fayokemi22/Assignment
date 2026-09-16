@@ -11,7 +11,7 @@ public class CheckOut {
     private String customerName;
     private double unit;
     private double discount;
-     private String cashierName;
+    private String cashierName;
 
 
 
@@ -32,7 +32,6 @@ public class CheckOut {
     }
     public void setProductPrice(double productPrice) {
         this.productPrice = productPrice;
-        listInt = new ArrayList<>();
         listInt.add(productPrice);
     }
     public void setQuantity(double quantity) {
@@ -68,7 +67,9 @@ public class CheckOut {
 
     }
 
-
+    public double getProductPrice() {
+         return  productPrice;
+    }
     public double getUnit() {
         return unit;
     }
@@ -76,4 +77,13 @@ public class CheckOut {
     public double getQuantity() {
         return quantity;
     }
+
+
+public String getCustomerName() {
+    return customerName;
+
 }
+public double getDiscount(){
+         return discount;
+}
+    }

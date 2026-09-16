@@ -14,20 +14,48 @@ class CheckOutTest {
         assertNotNull(checkout);
     }
     @Test
-    public void testThatCustomerPurchase(){
-        checkout.setCustomerName("Mr Gabriel");
-        checkout.setQuantity(2);
-        checkout.setUnit(10);
-        checkout.isItem("yes");
+    public void testForProductName(){
         checkout.setProductName("Milk");
-        checkout.setQuantity(2);
-        checkout.setUnit(10);
-        checkout.isItem("no");
-        checkout.setProductName("Mr Gabriel");
-        checkout.setCashierName("Mr Job");
-        checkout.setDiscount(5);
-        assertNotNull(checkout);
-     }
+        assertEquals("Milk",checkout.getProductName());
+    }
+    @Test
+    public void testForProductPrice(){
+        checkout.setProductName("Milk");
+        checkout.setProductPrice(30.00);
+        assertEquals(30.00, checkout.getProductPrice());
 
+    }
+    @Test
+    public void testForProductQuantity(){
+        checkout.setProductName("Milk");
+        checkout.setQuantity(15);
+        assertEquals(15,checkout.getQuantity());
 
+    }
+@Test
+    public void testForCustomerName(){
+        checkout.setCustomerName("Mrs Ifeoma");
+        assertEquals("Mrs Ifeoma",checkout.getCustomerName());
+    }
+@Test
+    public void testForUnit(){
+        checkout.setProductName("Milk");
+        checkout.setProductPrice(30.00);
+        checkout.setQuantity(15);
+        checkout.setUnit(1);
+        assertEquals(1,checkout.getUnit());
+}
+@Test
+    public void testForDiscount(){
+        checkout.setProductName("Milk");
+        checkout.setProductPrice(30.00);
+        checkout.setQuantity(15);
+        checkout.setDiscount(10);
+        assertEquals(10,checkout.getDiscount());
+    }
+    @Test
+    public void testForCashierName(){
+        checkout.setCustomerName("Miss Faith");
+        assertEquals("Miss Faith",checkout.getCustomerName());
+    }
 }
